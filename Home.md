@@ -1,7 +1,8 @@
 # NEW WITH FIRMWARE 9.02 modified by OldMaker:
 
 * modified the auto-brightness mechanism (hardware and software);
-* added Italian language support.
+* added Italian language support;
+* only in RELEASE_VERSION, reset the number of NTP errors after a successful ntp_get_time, to suppress the message "NTP errors: #".
 
 I'll explain the changes in detail.
 
@@ -33,3 +34,8 @@ These hardware changes improve considerably the sensitivity to ambient light: no
 * added #define ITALIAN 0x05;
 * added italian names for months and days;
 * added all "case (ITALIAN)" in switch instructions.
+
+### "NTP errors" message.
+
+* At line 3278, after a successful ntp_get_time, if in RELEASE_VERSION (normal operation), the number of NTP errors is resetted, to avoid a sporadic NTP error is displayed forever in the periodic scrolling message.
+
