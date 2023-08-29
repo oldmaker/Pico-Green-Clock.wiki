@@ -37,5 +37,5 @@ These hardware changes improve considerably the sensitivity to ambient light: no
 
 ### "NTP errors" message.
 
-* At line 3278, after a successful ntp_get_time, if in RELEASE_VERSION (normal operation), the number of NTP errors is resetted, to avoid a sporadic NTP error is displayed forever in the periodic scrolling message.
+* At line 3281, after a successful ntp_get_time, if in RELEASE_VERSION (normal operation), the number of NTP errors is resetted, to avoid a sporadic NTP error is displayed forever in the periodic scrolling message.
 
