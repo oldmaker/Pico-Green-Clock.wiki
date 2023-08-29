@@ -24,7 +24,7 @@ These hardware changes improve considerably the sensitivity to ambient light: no
 1. given points: (x1=MIN_LIGHT_LEVEL, y1=10%), (x2=MAX_LIGHT_LEVEL, y2=100%)
 1. standard equation: y - y1 = (y2 - y1) * (x - x1) / (x2 - x1)
 1. so: y - 10 = (100 - 10) * (x - MAX_LIGHT_LEVEL) / (MAX_LIGHT_LEVEL - MIN_LIGHT_LEVEL)
-1. finally (line 3744): DutyCycle = (90 * (AverageLevel - MIN_LIGHT_LEVEL) / (MAX_LIGHT_LEVEL - MIN_LIGHT_LEVEL) + 10);
+1. finally (line 3755): DutyCycle = (90 * (AverageLevel - MIN_LIGHT_LEVEL) / (MAX_LIGHT_LEVEL - MIN_LIGHT_LEVEL) + 10);
 
 * moved adjust_clock_brightness() function call from timer_callback_ms() to timer_callback_s() (executes it every second instead of every millisecond) and reduced from 5000 to 5 the number of readings for the average calculation; this reduces the Pico's load.
 
