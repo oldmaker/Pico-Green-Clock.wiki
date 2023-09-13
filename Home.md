@@ -1,8 +1,9 @@
-# NEW WITH FIRMWARE 9.02 modified by OldMaker:
+# NEW WITH FIRMWARE 9.02.05 modified by OldMaker:
 
 * modified the auto-brightness mechanism (hardware and software);
 * added Italian language support;
-* only in RELEASE_VERSION, reset the number of NTP errors after a successful ntp_get_time, to suppress the message "NTP errors: #".
+* only in RELEASE_VERSION, reset the number of NTP errors after a successful ntp_get_time, to suppress the message "NTP errors: #";
+* add a repetition of the Wi-Fi access, until it is succesfull.
 
 I'll explain the changes in detail.
 
@@ -39,3 +40,6 @@ These hardware changes improve considerably the sensitivity to ambient light: no
 
 * At line 3281, after a successful ntp_get_time, if in RELEASE_VERSION (normal operation), the number of NTP errors is resetted, to avoid a sporadic NTP error is displayed forever in the periodic scrolling message.
 
+### Wi-Fi access.
+
+* Since in some circumstances the start-up of the Pico-Green-Clock is faster than that of the router, in the event of a power failure, the Pico-Green-Clock may fail to connect to the Wi-Fi network and will remain disconnected indefinitely. So, if the first attempt to connect to WiFi fails, it will try again 3 times, with a one minute delay.
